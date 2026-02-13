@@ -1,0 +1,135 @@
+ :root {
+	--bg-deep: #090b1a;
+	--bg-panel: rgba(22, 27, 45, 0.85);
+	--accent: #ff8a3d;
+	--accent-soft: #ffc278;
+	--text-main: #f4f6fb;
+	--text-muted: rgba(244, 246, 251, 0.75);
+	--card-bg: rgba(255, 255, 255, 0.08);
+	--card-border: rgba(255, 255, 255, 0.15);
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-family: "Space Grotesk", "Futura", sans-serif;
+	background: radial-gradient(circle at top, #16213e, #090b1a 65%);
+	color: var(--text-main);
+}
+
+#root {
+	min-height: 100vh;
+}
+
+.app-container {
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 3rem clamp(1.5rem, 4vw, 3.5rem) 4rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+.app-header {
+	padding: 1.5rem;
+	border-radius: 18px;
+	background: var(--bg-panel);
+	box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.title {
+	margin: 0;
+	font-size: clamp(2.2rem, 4vw, 3rem);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.score-board {
+	display: flex;
+	gap: 1.25rem;
+	padding: 0.75rem 1.25rem;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.score-board p {
+	margin: 0;
+	font-weight: 600;
+}
+
+.score {
+	color: var(--accent);
+}
+
+.best-score {
+	color: var(--accent-soft);
+}
+
+.instructions {
+	margin: 0;
+	padding: 1rem 1.25rem;
+	border-left: 4px solid var(--accent);
+	background: rgba(255, 255, 255, 0.04);
+	border-radius: 10px;
+	color: var(--text-muted);
+	line-height: 1.6;
+}
+
+.cards-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 1.5rem;
+	width: 100%;
+}
+
+.card-container {
+	padding: 1rem;
+	border-radius: 16px;
+	background: var(--card-bg);
+	border: 1px solid var(--card-border);
+	backdrop-filter: blur(6px);
+	text-align: center;
+	transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.card-container:hover {
+	transform: translateY(-6px) scale(1.02);
+	border-color: var(--accent);
+}
+
+.card-image {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 12px;
+	margin-bottom: 0.75rem;
+}
+
+.card-name {
+	margin: 0;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+}
+
+@media (max-width: 900px) {
+	.cards-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	.app-header {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.cards-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
