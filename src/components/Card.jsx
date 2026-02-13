@@ -1,8 +1,8 @@
-export default function Card({ imageUrl, cardName }) {
+export default function Card({ imageUrl, cardName, onClick }) {
   return (
-    <div className="card-container">
-      <img src={imageUrl} className="card-image" />
+    <button className="card-container" onClick={onClick} type="button">
+      <img src={imageUrl} className="card-image" alt={cardName} />
       <p className="card-name">{cardName}</p>
-    </div>
+    </button>
   );
 }
